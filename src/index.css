@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* The "Magic Sauce" for Tailwind v4 Dark Mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Define your theme variables for both modes */
+@theme {
+  --color-brand-navy: #002366;
+  --color-brand-solar: #fd7e14;
+}
+
+/* Optional: Override variables globally for dark mode */
+@layer theme {
+  .dark {
+    --color-brand-navy: #1e3a8a;
+    /* Lighter navy for dark mode */
+    background-color: #111827;
+    /* gray-900 */
+    color: #f9fafb;
+    /* gray-50 */
+  }
+}
+

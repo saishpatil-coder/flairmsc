@@ -7,6 +7,14 @@
 @theme {
   --color-brand-navy: #002366;
   --color-brand-solar: #fd7e14;
+
+  /* Added the missing colors for your other sectors */
+  --color-brand-agri: #16a34a;
+  /* Tailwind's green-600 */
+  --color-brand-edu: #2563eb;
+  /* Tailwind's blue-600 */
+  --color-brand-soft: #475569;
+  /* Tailwind's slate-600 */
 }
 
 /* Optional: Override variables globally for dark mode */
@@ -20,4 +28,3 @@
     /* gray-50 */
   }
 }
-

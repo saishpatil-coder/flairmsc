@@ -1,170 +1,115 @@
 import { motion } from 'framer-motion';
 import { cn } from '../../lib/utils';
-import { Sun, Leaf, GraduationCap, Code2 } from 'lucide-react';
+import { Sun, Leaf, GraduationCap, Code2, ArrowRight, Droplets, Droplet } from 'lucide-react';
 import { Container } from '../ui/Container';
 import { Heading } from '../ui/Heading';
+import { Link } from 'react-router-dom'; // <-- Imported Link for routing
 
-// 1. New Sector Section Component
-export const SectorSection = ({ icon: Icon, title, description, accentColor, products }) =>
-{
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="mb-32 last:mb-0"
+// Added 'href' to the destructured props
+export const SectorCard = ({ icon: Icon, title, description, accentColor, products, href }) => (
+    <motion.div
+        whileHover={{ y: -5 }}
+        className="group p-8 rounded-3xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full"
+    >
+        <div className={cn(
+            "w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-colors",
+            accentColor
+        )}>
+            <Icon className="text-white dark:text-white w-6 h-6" />
+        </div>
+
+        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-[#fd7e14] transition-colors">
+            {title}
+        </h3>
+
+        <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm mb-6 flex-grow">
+            {description}
+        </p>
+
+        <div className="flex flex-wrap gap-2 mb-6">
+            {products?.map((product, index) => (
+                <span
+                    key={index}
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-50 dark:bg-gray-700/50 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 hover:border-[#fd7e14] dark:hover:border-[#fd7e14] transition-colors"
+                >
+                    {product}
+                </span>
+            ))}
+        </div>
+
+        {/* Changed from <button> to <Link> and added 'to={href}' */}
+        <Link
+            to={href}
+            className="w-full mt-auto flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gray-50 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-semibold text-sm transition-all border border-gray-200 dark:border-gray-600 group-hover:border-[#fd7e14] group-hover:text-[#fd7e14] dark:group-hover:border-[#fd7e14] dark:group-hover:text-[#fd7e14]"
         >
-            {/* Sector Header */}
-            <div className="flex flex-col md:flex-row md:items-center gap-6 mb-12">
-                <div className={cn(
-                    "w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 shadow-sm",
-                    accentColor
-                )}>
-                    <Icon className="text-white dark:text-white w-8 h-8" />
-                </div>
-                <div>
-                    <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">
-                        {title}
-                    </h3>
-                    <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl leading-relaxed">
-                        {description}
-                    </p>
-                </div>
-            </div>
+            View All Products
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+    </motion.div>
+);
 
-            {/* Big Product Cards Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                {products?.map((product, index) => (
-                    <motion.div
-                        key={index}
-                        whileHover={{ y: -8 }}
-                        className="group flex flex-col rounded-[2rem] overflow-hidden bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-2xl transition-all duration-500"
-                    >
-                        {/* Big Image Container */}
-                        <div className="relative h-72 md:h-80 overflow-hidden bg-gray-100 dark:bg-gray-700">
-                            <img
-                                src={product.image}
-                                alt={product.name}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                            {/* Optional subtle overlay gradient */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                        </div>
-
-                        {/* Product Details */}
-                        <div className="p-8 md:p-10 flex-grow flex flex-col justify-center">
-                            <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-[#fd7e14] transition-colors">
-                                {product.name}
-                            </h4>
-                            <p className="text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed">
-                                {product.description}
-                            </p>
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
-        </motion.div>
-    );
-};
-
-// 2. Upgraded SECTORS_DATA with high-res images and robust descriptions
+// Added a unique 'href' to each sector object
 const SECTORS_DATA = [
     {
         icon: Sun,
         title: "Solar Energy",
-        description: "Grid-connected power plants and community solar solutions designed to drive rural electrification and sustainable development.",
+        description: "Grid-connected power plants and community solar solutions for rural electrification.",
         accentColor: "bg-brand-solar dark:bg-orange-600",
+        products: ["Power Plant", "Hoarding Light ", "Solar Home Light"],
+        href: "/sectors/solar" // <-- Route path
+    }, {
+        icon: Droplet,
+        title: "Water Treatment & RO Systems",
+        description: "High-capacity industrial and commercial reverse osmosis systems for reliable purification and mineral water production.",
+        accentColor: "bg-brand-water dark:bg-cyan-600",
         products: [
-            {
-                name: "Grid Inverters",
-                description: "High-efficiency smart inverters designed for seamless grid integration, providing maximum energy conversion and real-time telemetry.",
-                image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80" // Increased resolution for big cards
-            },
-            {
-                name: "Solar Array Systems",
-                description: "Durable monocrystalline panels equipped with maximum power point tracking to ensure optimal energy yield in varying weather conditions.",
-                image: "https://images.unsplash.com/photo-1509391366360-1e97f52ce23b?w=1200&q=80"
-            }
-        ]
+            "RO Plant",
+            "Mineral Water Plant",
+            "Commercial RO (500 LPH)",
+        ],
+        href: "/sectors/water-treatment"
     },
     {
         icon: Leaf,
         title: "Smart Agriculture",
-        description: "Integrating IoT and sustainable tech to boost crop yields, optimize resource management, and empower our farmer members.",
+        description: "Integrating IoT and sustainable tech to boost crop yields for our farmer members.",
         accentColor: "bg-brand-agri dark:bg-green-600",
-        products: [
-            {
-                name: "Water-Carbon Nexus Monitor",
-                description: "Advanced IoT sensors optimizing water usage and tracking the carbon footprint, built specifically for the demands of the sugarcane processing industry.",
-                image: "https://images.unsplash.com/photo-1530836369250-ef71a3f5e481?w=1200&q=80"
-            },
-            {
-                name: "Precision Drip Irrigation",
-                description: "Automated, data-driven water delivery systems tailored to the exact needs of high-yield cash crops, reducing water waste by up to 40%.",
-                image: "https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?w=1200&q=80"
-            }
-        ]
+        products: ["Soil Sensors", "Drip Irrigation", "Drone Mapping"],
+        href: "/sectors/agriculture" // <-- Route path
     },
     {
         icon: GraduationCap,
         title: "Education",
-        description: "Empowering local communities with robust technical skills, vocational training, and modern co-operative management practices.",
+        description: "Empowering communities with technical skills and co-operative management training.",
         accentColor: "bg-brand-edu dark:bg-blue-600",
-        products: [
-            {
-                name: "Co-op Learning Portal",
-                description: "A comprehensive digital LMS platform providing on-demand co-operative management certifications and interactive technical workshops.",
-                image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=1200&q=80"
-            },
-            {
-                name: "Vocational Skill Kits",
-                description: "Hands-on hardware and software training modules designed to prepare rural youth for the rapidly evolving modern digital economy.",
-                image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80"
-            }
-        ]
+        products: ["Skill Workshops", "LMS Platform", "Co-op Training"],
+        href: "/sectors/education" // <-- Route path
     },
     {
         icon: Code2,
         title: "Software Solutions",
-        description: "Building scalable digital infrastructure to ensure co-operative transparency, operational efficiency, and modernized member services.",
+        description: "Building digital infrastructure for co-operative transparency and smart service centers.",
         accentColor: "bg-brand-soft dark:bg-slate-600",
-        products: [
-            {
-                name: "Smart Service Center Management System",
-                description: "A robust full-stack web application architected to streamline multi-state service center operations, dynamic scheduling, and automated resource allocation.",
-                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
-            },
-            {
-                name: "Member Transparency App",
-                description: "A secure mobile platform allowing co-op members to track dividends in real-time, access agricultural services, and participate in digital voting.",
-                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80"
-            }
-        ]
+        products: ["Smart Service Center", "Co-op ERP", "Transparency Portal"],
+        href: "/sectors/software" // <-- Route path
     }
 ];
 
-// 3. Main Sectors Wrapper
 export const Sectors = () =>
 {
     return (
-        <section id="sectors" className="py-24 md:py-32 bg-gray-50 dark:bg-gray-950 transition-colors">
+        <section id="sectors" className="py-24 bg-gray-50 dark:bg-gray-950 transition-colors">
             <Container>
-                {/* Main Section Heading */}
-                <div className="mb-24">
-                    <Heading
-                        subtitle="Our multi-state initiatives are designed to create a circular economy of energy and knowledge."
-                        className="text-center mx-auto"
-                    >
-                        Sectors We Work In
-                    </Heading>
-                    <div className="w-24 h-1 bg-[#fd7e14] mx-auto mt-6 rounded-full" />
-                </div>
+                <Heading
+                    subtitle="Our multi-state initiatives are designed to create a circular economy of energy and knowledge."
+                    className="text-center mx-auto"
+                >
+                    Sectors We Work In
+                </Heading>
 
-                {/* Iterate through each sector to create dedicated sections */}
-                <div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {SECTORS_DATA.map((sector, index) => (
-                        <SectorSection key={index} {...sector} />
+                        <SectorCard key={index} {...sector} />
                     ))}
                 </div>
             </Container>

@@ -7,7 +7,8 @@
 @theme {
   --color-brand-navy: #002366;
   --color-brand-solar: #fd7e14;
-
+--color-brand-water: #0891b2;
+  /* cyan-600 */
   /* Added the missing colors for your other sectors */
   --color-brand-agri: #16a34a;
   /* Tailwind's green-600 */
